@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team – Phantom Unit</title>
+  <style>
+    body {
+      background-color: #0f1923;
+      color: #e5e5e5;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0c141b;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #ff4655;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ff4655;
+      font-size: 2.5rem;
+    }
+
+    nav {
+      background-color: #0c141b;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #e5e5e5;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff4655;
+    }
+
+    .content {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .member-list {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .member {
+      background: #1a232e;
+      border-left: 5px solid #ff4655;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    .member h3 {
+      margin-top: 0;
+    }
+
+    .member a {
+      color: #ff4655;
+      text-decoration: none;
+    }
+
+    .member a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #0c141b;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #777;
+      border-top: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Unser Team</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Startseite</a>
+    <a href="team.html">👥 Team</a>
+    <a href="admin.html">⚙️ Admin</a>
+  </nav>
+
+  <div class="content">
+    <h2>👥 Phantom Unit Mitglieder</h2>
+    <div id="member-list" class="member-list">
+      <!-- Spieler werden hier geladen -->
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Phantom Unit – Alle Rechte vorbehalten.
+  </footer>
+
+  <script>
+    const members = JSON.parse(localStorage.getItem('teamMembers')) || [];
+    const memberList = document.getElementById('member-list');
+
+    if (members.length === 0) {
+      memberList.innerHTML = "<p style='text-align:center;'>Es wurden noch keine Mitglieder hinzugefügt.</p>";
+    } else {
+      members.forEach(member => {
+        const div = document.createElement('div');
+        div.className = 'member';
+        div.innerHTML = `
+          <h3>${member.name}</h3>
+          <p><strong>Rolle:</strong> ${member.role}</p>
+          <p><strong>Alter:</strong> ${member.age}</p>
+          <p><strong>Premier-Rang:</strong> ${member.rank}</p>
+          <p><strong>Discord:</strong> <a href="${member.discordLink}" target="_blank">${member.discordName}</a></p>
+        `;
+        memberList.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
+

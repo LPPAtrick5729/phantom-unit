@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phantom Unit – Startseite</title>
+  <style>
+    body {
+      background-color: #0f1923;
+      color: #e5e5e5;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0c141b;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #ff4655;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ff4655;
+      font-size: 2.5rem;
+    }
+
+    nav {
+      background-color: #0c141b;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #e5e5e5;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff4655;
+    }
+
+    .content {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .content h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #ff4655;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #e03b4e;
+    }
+
+    .event-list {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .event {
+      background: #1a232e;
+      border-left: 5px solid #ff4655;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      text-align: left;
+    }
+
+    .event a {
+      color: #ff4655;
+      text-decoration: none;
+    }
+
+    .event a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #0c141b;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #777;
+      border-top: 1px solid #222;
+    }
+
+    @media (max-width: 600px) {
+      .content h2 {
+        font-size: 1.4rem;
+      }
+
+      .btn {
+        font-size: 0.95rem;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Phantom Unit</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Startseite</a>
+    <a href="team.html">👥 Team</a>
+    <a href="admin.html">⚙️ Admin</a>
+  </nav>
+
+  <div class="content">
+    <h2>Willkommen bei Phantom Unit</h2>
+    <p>
+      Wir sind ein Valorant Premier-Team mit Fokus auf Taktik, Teamplay und Performance.
+      Unsere Spieler nehmen regelmäßig an Discord-Events und Premier-Ligen teil.
+    </p>
+
+    <a href="team.html" class="btn">👥 Team ansehen</a>
+  </div>
+
+  <div class="event-list" id="event-list">
+    <h2>📅 Kommende Events</h2>
+    <!-- Events werden hier dynamisch geladen -->
+  </div>
+
+  <footer>
+    &copy; 2025 Phantom Unit – Alle Rechte vorbehalten.
+  </footer>
+
+  <script>
+    const events = JSON.parse(localStorage.getItem('events')) || [];
+    const eventList = document.getElementById('event-list');
+
+    if (events.length === 0) {
+      eventList.innerHTML += "<p style='text-align:center;'>Keine Events vorhanden.</p>";
+    } else {
+      events.forEach(event => {
+        const div = document.createElement('div');
+        div.className = 'event';
+        div.innerHTML = `
+          <h3>${event.title}</h3>
+          <p><strong>Datum:</strong> ${event.date}</p>
+          <p>${event.description}</p>
+          <a href="${event.link}" target="_blank">Zum Event &rarr;</a>
+        `;
+        eventList.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>

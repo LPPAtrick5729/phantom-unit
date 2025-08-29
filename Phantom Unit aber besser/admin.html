@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin – Phantom Unit</title>
+  <style>
+    body {
+      background: #0f1923;
+      color: #e5e5e5;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1, h2, h3 {
+      color: #ff4655;
+    }
+
+    form {
+      background: #1a232e;
+      padding: 20px;
+      border-radius: 6px;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      background: #0f1923;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 4px;
+    }
+
+    button {
+      background: #ff4655;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .event, .member {
+      background: #1a232e;
+      border-left: 5px solid #ff4655;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    .event a, .member a {
+      color: #ff4655;
+      text-decoration: none;
+    }
+
+    .event a:hover, .member a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      border: 1px solid #333;
+      margin: 40px 0;
+    }
+  </style>
+  
+  <!-- 🔐 Passwortschutz -->
+  <script>
+    const korrektesPasswort = "phantomunit"; // << Hier kannst du dein Passwort ändern
+
+    const eingabe = prompt("🔐 Admin-Zugang – Bitte Passwort eingeben:");
+
+    if (eingabe !== korrektesPasswort) {
+      alert("❌ Zugriff verweigert.");
+      window.location.href = "index.html"; // Zurück zur Startseite
+    }
+  </script>
+</head>
+<body>
+
+  <h1>Admin Bereich – Phantom Unit</h1>
+
+  <!-- 📅 Event-Formular -->
+  <h2>Event hinzufügen</h2>
+  <form id="event-form">
+    <label>Titel:</label>
+    <input type="text" id="title" required />
+
+    <label>Datum:</label>
+    <input type="text" id="date" placeholder="z. B. 30. August 2025 – 20:00 Uhr" required />
+
+    <label>Beschreibung:</label>
+    <textarea id="description" rows="4" required></textarea>
+
+    <label>Discord-Link:</label>
+    <input type="url" id="link" required />
+
+    <button type="submit">Event speichern</button>
+  </form>
+
+  <h3>Eventvorschau</h3>
+  <div id="event-list"></div>
+
+  <hr />
+
+  <!-- 👥 Spieler-Formular -->
+  <h2>Spieler hinzufügen</h2>
+  <form id="member-form">
+    <label>Name:</label>
+    <input type="text" id="m-name" required />
+
+    <label>Rolle:</label>
+    <input type="text" id="m-role" required />
+
+    <label>Alter:</label>
+    <input type="number" id="m-age" required />
+
+    <label>Premier-Rang:</label>
+    <input type="text" id="m-rank" required />
+
+    <label>Discord-Name (z. B. @Name#0000):</label>
+    <input type="text" id="m-discordName" required />
+
+    <label>Discord-Link (z. B. https://discord.com/users/123456789):</label>
+    <input type="url" id="m-discordLink" required />
+
+    <button type="submit">Spieler speichern</button>
+  </form>
+
+  <h3>Teamvorschau</h3>
+  <div id="member-list"></div>
+
+  <!-- 📜 Script -->
+  <script>
+    // 📅 Events verwalten
+    const form = document.getElementById('event-form');
+    const list = document.getElementById('event-list');
+    let events = JSON.parse(localStorage.getItem('events')) || [];
+
+    function renderEvents() {
+      list.innerHTML = '';
+      events.forEach((event, index) => {
+        const div = document.createElement('div');
+        div.className = 'event';
+        div.innerHTML = `
+          <h3>${event.title}</h3>
+          <p><strong>Datum:</strong> ${event.date}</p>
+          <p>${event.description}</p>
+          <a href="${event.link}" target="_blank">Zum Event</a><br><br>
+          <button onclick="deleteEvent(${index})">🗑️ Löschen</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function deleteEvent(index) {
+      events.splice(index, 1);
+      localStorage.setItem('events', JSON.stringify(events));
+      renderEvents();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newEvent = {
+        title: document.getElementById('title').value,
+        date: document.getElementById('date').value,
+        description: document.getElementById('description').value,
+        link: document.getElementById('link').value,
+      };
+      events.push(newEvent);
+      localStorage.setItem('events', JSON.stringify(events));
+      form.reset();
+      renderEvents();
+    });
+
+    renderEvents();
+
+    // 👥 Mitglieder verwalten
+    const mForm = document.getElementById('member-form');
+    const mList = document.getElementById('member-list');
+    let members = JSON.parse(localStorage.getItem('teamMembers')) || [];
+
+    function renderMembers() {
+      mList.innerHTML = '';
+      members.forEach((member, index) => {
+        const div = document.createElement('div');
+        div.className = 'member';
+        div.innerHTML = `
+          <h3>${member.name}</h3>
+          <p><strong>Rolle:</strong> ${member.role}</p>
+          <p><strong>Alter:</strong> ${member.age}</p>
+          <p><strong>Premier-Rang:</strong> ${member.rank}</p>
+          <p><strong>Discord:</strong> <a href="${member.discordLink}" target="_blank">${member.discordName}</a></p>
+          <button onclick="deleteMember(${index})">🗑️ Löschen</button>
+        `;
+        mList.appendChild(div);
+      });
+    }
+
+    function deleteMember(index) {
+      members.splice(index, 1);
+      localStorage.setItem('teamMembers', JSON.stringify(members));
+      renderMembers();
+    }
+
+    mForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newMember = {
+        name: document.getElementById('m-name').value,
+        role: document.getElementById('m-role').value,
+        age: document.getElementById('m-age').value,
+        rank: document.getElementById('m-rank').value,
+        discordName: document.getElementById('m-discordName').value,
+        discordLink: document.getElementById('m-discordLink').value,
+      };
+      members.push(newMember);
+      localStorage.setItem('teamMembers', JSON.stringify(members));
+      mForm.reset();
+      renderMembers();
+    });
+
+    renderMembers();
+  </script>
+</body>
+</html>
+
+
